@@ -1,0 +1,186 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+body {
+  font-family: 'Schibsted Grotesk', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  color-scheme: light;
+}
+
+#root {
+  min-height: 100dvh;
+}
+
+a {
+  color: #b58a4a;
+  text-decoration: none;
+}
+a:hover {
+  color: #8a6a34;
+}
+
+button {
+  font-family: inherit;
+}
+
+input {
+  font-family: inherit;
+}
+
+.arii-scroll::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+.arii-scroll {
+  scrollbar-width: none;
+}
+
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes floatOrb {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+@keyframes barGrow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes dotPulse {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes ariiSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes ariiSpinRev {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+@keyframes ariiBreathe {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.055);
+  }
+}
+@keyframes ariiGlow {
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 0.92;
+  }
+}
+@keyframes ariiCore {
+  0%,
+  100% {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+@keyframes sheetSpring {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.app-page {
+  min-height: 100dvh;
+  display: flex;
+  justify-content: center;
+}
+
+.app-shell {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  min-height: 100dvh;
+  overflow-x: hidden;
+}
+
+@media (min-width: 641px) {
+  .app-shell {
+    border-inline: 1px solid rgba(0, 0, 0, 0.08);
+    box-shadow: 0 0 80px rgba(0, 0, 0, 0.1);
+  }
+}
+
+.screen-scroll {
+  padding-bottom: calc(96px + env(safe-area-inset-bottom));
+}
+
+.fixed-dock {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 46;
+}
+
+.dock-inner {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+}
+
+.sheet-overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  z-index: 50;
+}
+
+.sheet-overlay-inner {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+}
